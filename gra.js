@@ -313,7 +313,7 @@ function renderDemoEnd(){$('app').innerHTML=`<div class="menu"><h2>🎉 Dziękuj
 function campName(c){const pl=((cfg.campName||{})[c.id]||'').trim(),en=((cfg.campNameEn||{})[c.id]||'').trim();return esc((LANG=='en'&&en)||pl||c.name)}
 const CAMP_ICONS=['⚽','🏎️','🏁','🏟️','🏆','🏝️','🏙️','🏔️','🚗','🏍️','🏀','🎾','🏐','🏒'],CAMP_IC_DEF={base:'⚽',arch:'⚽',city:'🏎️'};
 const campIcVal=c=>(cfg.campIc||{})[c.id]||CAMP_IC_DEF[c.id]||c.ic;
-const campIcon=c=>{const v=campIcVal(c);return v.startsWith('data:image/')?`<img src="${esc(v)}" alt="" style="width:40px;height:40px;object-fit:contain;display:block">`:esc(v)};
+const campIcon=c=>{const v=campIcVal(c);return /^(data:image\/|assets\/)/.test(v)?`<img src="${esc(v)}" alt="" style="width:40px;height:40px;object-fit:contain;display:block">`:esc(v)};
 function campIcUp(id,el){const f=el.files[0];el.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();
 im.onload=()=>{const W=im.width||96,H=im.height||96,k=96/Math.max(W,H),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k)),cv=document.createElement('canvas');cv.width=cv.height=96;cv.getContext('2d').drawImage(im,(96-w)/2,(96-h)/2,w,h);URL.revokeObjectURL(u);campIcSet(id,cv.toDataURL('image/png'))};
 im.onerror=()=>{URL.revokeObjectURL(u);alert('Nie udało się wczytać obrazka. Wybierz plik PNG, JPG lub SVG.')};im.src=u}
